@@ -222,5 +222,20 @@ With three Windows VMs that look almost the same, I sometimes ran commands on th
 - That troubleshooting is part of the job. Every error here taught me something I'll use as an analyst.
 
 ---
+---
 
+## Phase 2: Audit & Detection (Wazuh)
+
+After Phase 1, I checked whether the domain controller actually logs the activity it controls. It didn't. File-share access (Events 5140/5145) was not audited by default, and the Wazuh agent filters out 5145 even after auditing is turned on.
+
+- Enabled advanced audit policy on the DC with a GPO (File Share, Detailed File Share, Security Group Management, Logon)
+- Removed 5145 from the Wazuh agent's default event filter
+- Wrote 3 custom Wazuh rules: share access denied (T1135), share enumeration (T1135), group membership change (T1098)
+- Tested from a separate client, which caught a loopback false positive along the way
+
+➡️ **Full write-up:** [docs/phase2-audit-detection.md](docs/phase2-audit-detection.md)
+
+📸 Screenshots:
+- [`screenshotsphase2/`](screenshotsphase2/): audit policy fix and Windows events (5145, 4728)
+- [`screenshotdetectionphase/`](screenshotdetectionphase/): Wazuh install, agent, filter fix, custom rules and alerts
 *Built and documented by Wamba José — November 2026.*
