@@ -238,4 +238,5 @@ After Phase 1, I checked whether the domain controller actually logs the activit
 📸 Screenshots:
 - [`screenshotsphase2/`](screenshotsphase2/): audit policy fix and Windows events (5145, 4728)
 - [`screenshotdetectionphase/`](screenshotdetectionphase/): Wazuh install, agent, filter fix, custom rules and alerts
-*Built and documented by Wamba José — November 2026.*
+- 
+*Built and documented by Wamba José — December 2026.*
